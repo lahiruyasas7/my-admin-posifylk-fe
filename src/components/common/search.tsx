@@ -1,7 +1,7 @@
 import { CloseIcon } from '@/components/icons/close-icon';
 import { SearchIcon } from '@/components/icons/search-icon';
 import cn from 'classnames';
-import { useEffect } from 'react';
+import { useDeferredValue, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'next-i18next';
 import { twMerge } from 'tailwind-merge';
@@ -51,13 +51,12 @@ const Search: React.FC<SearchProps> = ({
     },
   });
   const searchText = watch('searchText');
+  const deferredSearch = useDeferredValue(searchText);
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (!searchText) {
-      onSearch({ searchText: '' });
-    }
-  }, [searchText]);
+    onSearch({ searchText: deferredSearch });
+  }, [deferredSearch]);
 
   const rootClassName = cn(
     classes.root,
@@ -69,7 +68,7 @@ const Search: React.FC<SearchProps> = ({
     {
       [classes.shadow]: shadow,
     },
-    inputClassName
+    inputClassName,
   );
 
   function clear() {
