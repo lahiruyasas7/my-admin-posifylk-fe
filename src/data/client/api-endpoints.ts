@@ -61,7 +61,7 @@ export const API_ENDPOINTS = {
   ABUSIVE_REPORTS: 'abusive_reports',
   GENERATE_DESCRIPTION: 'generate-descriptions',
   ORDER_EXPORT: 'export-order-url',
-  ORDER_CREATE: 'order/create',
+  ORDER_CREATE: 'api/order',
   ORDER_INVOICE_DOWNLOAD: 'download-invoice-url',
   SEND_VERIFICATION_EMAIL: '/email/verification-notification',
   UPDATE_EMAIL: '/update-email',
