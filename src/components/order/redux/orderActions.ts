@@ -12,9 +12,10 @@ export function createOrder(payload: any) {
   };
 }
 
-export function getAllOrders(payload: any) {
+export function getAllOrders(page: number, numOfItems: number) {
   return {
     type: orderActionTypes.GET_ALL_ORDERS,
-    payload,
+    page,
+    numOfItems,
   };
 }
