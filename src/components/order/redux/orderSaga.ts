@@ -37,11 +37,11 @@ function* getAllOrderSaga(action: any): Generator<any, any, any> {
   }
 }
 
-function* watchCategorySaga() {
+function* watchOrderSaga() {
   yield takeLatest(orderActionTypes.GET_ALL_ORDERS, getAllOrderSaga);
   yield takeLatest(orderActionTypes.CREATE_ORDER, createOrderSaga);
 }
 
-const categorySaga = [watchCategorySaga];
+const orderSaga = [watchOrderSaga];
 
-export default categorySaga;
+export default orderSaga;
