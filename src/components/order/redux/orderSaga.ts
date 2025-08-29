@@ -12,7 +12,7 @@ export function* createOrderSaga(action: {
     const response = yield call(OrderCreateClient.create, action.payload);
     if (response.status === 201) {
       //yield put(getAllCategory());
-      // Router.push(Routes.category.list, undefined, {
+      // Router.push(Routes.Order.list, undefined, {
       //   locale: Config.defaultLanguage,
       // });
       toast.success('Order created successfully');
@@ -34,6 +34,22 @@ function* getAllOrderSaga(action: any): Generator<any, any, any> {
   } catch (error: any) {
     toast.error('Error in retrieving Orders');
     yield put({ type: orderActionTypes.GET_ALL_ORDERS_FAILURE });
+  }
+}
+
+export function* updateCategorySaga({
+  categoryId,
+  payload,
+}: any): Generator<any, void, any> {
+  try {
+    const response = yield call(OrderCreateClient.update, {
+      categoryId,
+      payload,
+    });
+
+    toast.success('Order update successfully');
+  } catch (error: any) {
+    toast.error('Error in updating Order');
   }
 }
 
