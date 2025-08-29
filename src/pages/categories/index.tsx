@@ -27,14 +27,35 @@ export default function Categories() {
   const { t } = useTranslation();
   const [orderBy, setOrder] = useState('created_at');
   const [sortedBy, setColumn] = useState<SortOrder>(SortOrder.Desc);
+  const [filteredData, setFilteredData] = useState<any[]>([]);
   const { categories, paginatorInfo, loading, error } = useSelector(
-    (state: RootState) => state.categoryReducer
+    (state: RootState) => state.categoryReducer,
   );
-  
+
   const dispatch = useDispatch<AppDispatch>();
   useEffect(() => {
     dispatch(getAllCategory(page));
   }, [dispatch, page]);
+
+  useEffect(() => {
+    if (!categories) return;
+
+    let data = [...categories];
+
+    // filter by search
+    if (searchTerm.trim()) {
+      data = data.filter((item) =>
+        item.name.toLowerCase().includes(searchTerm.toLowerCase()),
+      );
+    }
+
+    // filter by type
+    if (type) {
+      data = data.filter((item) => item.type?.slug === type);
+    }
+
+    setFilteredData(data);
+  }, [categories, searchTerm, type]);
 
   if (loading) return <Loader text={t('common:text-loading')} />;
   if (error) return <ErrorMessage message={error} />;
@@ -47,6 +68,7 @@ export default function Categories() {
   function handlePagination(current: any) {
     setPage(current);
   }
+  console.log('categories', categories);
   return (
     <>
       <Card className="mb-8 flex flex-col">
@@ -86,7 +108,7 @@ export default function Categories() {
         </div>
       </Card>
       <CategoryList
-        categories={categories}
+        categories={filteredData}
         paginatorInfo={paginatorInfo}
         onPagination={handlePagination}
         onOrder={setOrder}
